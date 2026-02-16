@@ -24,3 +24,60 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ============================= */
+/*  Pulumi Animated Gradient Ring */
+/* ============================= */
+
+.pulumi-ring {
+  position: relative;
+  z-index: 0; /* create stacking context */
+  border-radius: 0.75rem; /* match your button radius */
+}
+
+/* Gradient border layer */
+.pulumi-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px; /* thickness of ring */
+  border-radius: inherit;
+
+  z-index: -1; /* stay behind text */
+  pointer-events: none;
+
+  opacity: 0;
+  transition: opacity 200ms ease;
+
+  /* Two layered backgrounds:
+     1. Solid inner background (matches button bg)
+     2. Animated gradient border */
+  background:
+    linear-gradient(#0f172a, #0f172a) padding-box,
+    linear-gradient(
+      90deg,
+      #8a3391,
+      #f26e7e,
+      #f7bf2a,
+      #8a3391
+    ) border-box;
+
+  border: 1px solid transparent;
+
+  background-size: 100% 100%, 300% 100%;
+  background-position: 0 0, 0% 50%;
+}
+
+/* Hover State */
+.pulumi-ring:hover::before,
+.pulumi-ring:focus-visible::before {
+  opacity: 1;
+  animation: pulumi-ambient-flow 12s ease-in-out infinite;
+}
+
+/* Slow Ambient Motion */
+@keyframes pulumi-ambient-flow {
+  0%   { background-position: 0 0, 0% 50%; }
+  50%  { background-position: 0 0, 100% 50%; }
+  100% { background-position: 0 0, 0% 50%; }
+}
+
